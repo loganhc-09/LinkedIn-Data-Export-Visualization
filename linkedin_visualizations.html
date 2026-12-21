@@ -787,6 +787,12 @@
         <h1>Visualize Your LinkedIn Data Export</h1>
         <p class="subtitle">An experiment by <a href="https://www.linkedin.com/in/logan-currie/" style="color: var(--accent-primary); text-decoration: none;">Logan Currie</a> using <a href="https://claude.ai/download" style="color: var(--accent-secondary); text-decoration: none;">Claude Code</a></p>
 
+        <section id="export-check" aria-labelledby="columns-heading" style="background:var(--bg-tertiary);border-left:3px solid var(--accent-primary);border-radius:6px;padding:20px 24px;margin:20px 0 30px;line-height:1.6;scroll-margin-top:70px">
+            <h2 id="columns-heading" style="font-size:1.35rem;margin-bottom:8px">Which charts can I still make?</h2>
+            <p>On December 20, 2026, <a style="color:var(--accent-primary)" href="https://www.linkedin.com/help/linkedin/answer/a1339364">LinkedIn changed its connections export</a>. Names, profile URLs and connection dates remain. New downloads leave out job titles, employers and email addresses.</p>
+            <p style="margin-top:12px"><a style="color:var(--accent-primary)" href="./#export-check">Check your columns and get the three-person worksheet</a> or <a style="color:var(--accent-primary)" href="#career-strata">chart connection dates</a>.</p>
+        </section>
+
         <!-- Hook -->
         <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 40px; line-height: 1.6;">LinkedIn knows everything about your professional life, but their interface only shows you a fraction of it. The data was always there. I just couldn't see it. So I downloaded all 50 files and made AI read them.</p>
 
@@ -852,8 +858,8 @@
         <!-- 1. Network Universe Force Graph -->
         <div class="viz-section" id="network-universe">
             <h2>1. Your Network as a Universe</h2>
-            <p class="description">Every node = a cluster based on current employer or industry. Size = number of connections. Drag to explore.</p>
-            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Note: LinkedIn only exports current employer — not full work history or education. So this is a snapshot, not the complete picture.</p>
+            <p class="description">Every node = a cluster based on the employer recorded at export. Size = number of connections. Drag to explore.</p>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Requires an older file with a Company column. This is a snapshot of employers on the export date.</p>
 
             <div id="networkGraph" style="width: 100%; height: 600px; background: var(--bg-tertiary); border-radius: 6px; overflow: hidden;"></div>
 
@@ -869,8 +875,8 @@
 
             <div class="prompt-box">
                 <div class="prompt-label">Prompt to try</div>
-                <div class="prompt-text">"Analyze my Connections.csv file. Group my connections by their current company or industry. Show me the top 10 clusters by size and create a force-directed network visualization."</div>
-                <div class="csv-note">Uses: Connections.csv</div>
+                <div class="prompt-text">"Analyze my Connections.csv file. Group my connections by their employer at the time of export. Show me the top 10 clusters by size and create a force-directed network visualization."</div>
+                <div class="csv-note">Requires an older Connections.csv with Company</div>
             </div>
         </div>
 

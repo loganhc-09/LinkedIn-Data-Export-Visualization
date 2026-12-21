@@ -13,8 +13,8 @@ I downloaded my LinkedIn data (all 50 CSV files) and used Claude Code to analyze
 ## Try It Yourself
 
 1. Request your LinkedIn data: Settings → Data Privacy → Get a copy of your data
-2. Unzip the files
-3. Use the prompts on the page with Claude Code (or your AI tool of choice)
+2. Open Connections.csv locally. Starting December 20, 2026, [LinkedIn removed job titles, employers and email addresses](https://www.linkedin.com/help/linkedin/answer/a1339364) from new connections exports. You can still chart connection dates.
+3. [Check which examples fit your columns](https://loganhc-09.github.io/LinkedIn-Data-Export-Visualization/#export-check) and [download the blank worksheet](reconnect.txt). Fill it in privately. Use anonymized counts or sample data when experimenting with AI.
 
 ## About
 
