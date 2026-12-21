@@ -775,6 +775,7 @@
         .nv-replay { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--text-secondary); background: none; border: 1px solid var(--border-medium); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
         .nv-replay:hover { color: var(--text-primary); border-color: var(--text-secondary); }
         @media (max-width: 700px) { .nv-canvas { height: 520px; } }
+        #export-options a { color: var(--accent-primary); }
     </style>
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-a_9NmEYzXH032N_beBnNq.js"></script>
@@ -808,13 +809,27 @@
     <div class="container">
         <h1>Visualize Your LinkedIn Data Export</h1>
         <p class="subtitle">An experiment by <a href="https://www.linkedin.com/in/logan-currie/" style="color: var(--accent-primary); text-decoration: none;">Logan Currie</a> using <a href="https://claude.ai/download" style="color: var(--accent-secondary); text-decoration: none;">Claude Code</a></p>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; font-family: 'Inter', sans-serif; letter-spacing: 0.02em;">January 20, 2026 · Updated November 24, 2026</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; font-family: 'Inter', sans-serif; letter-spacing: 0.02em;">January 20, 2026 · Updated December 21, 2026</p>
 
-        <!-- December 2026 export change -->
-        <div style="background: rgba(176,128,128,0.10); border-left: 3px solid var(--negative); border-radius: 6px; padding: 18px 22px; margin: 18px 0 28px;">
-            <p style="color: var(--text-primary); font-size: 0.95rem; margin: 0 0 8px; font-weight: 500;">Request your export before December 2026.</p>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.6;">LinkedIn's export page now says: "As of December 2026, your data download no longer includes your connections' email addresses, current companies, or job titles." Several visualizations here need those fields, including the two new ones below. You have to request it on desktop and it takes about 24 hours to arrive.</p>
-        </div>
+        <section id="export-check" aria-labelledby="columns-heading" style="background:var(--bg-tertiary);border-left:3px solid var(--accent-primary);border-radius:6px;padding:20px 24px;margin:20px 0 30px;line-height:1.6;scroll-margin-top:70px">
+            <h2 id="columns-heading" style="font-size:1.35rem;margin-bottom:8px">Which charts can I still make?</h2>
+            <p>On December 20, 2026, <a style="color:var(--accent-primary)" href="https://www.linkedin.com/help/linkedin/answer/a1339364">LinkedIn changed its connections export</a>. Names, profile URLs and connection dates remain. New downloads leave out job titles, employers and email addresses.</p>
+            <p style="margin:12px 0">Open Connections.csv on your device. With just <strong>Connected On</strong>, you can <a style="color:var(--accent-primary)" href="#career-strata">chart when your network grew</a>. Count connections by month and look for a spike you can explain.</p>
+            <form id="export-columns" hidden>
+                <fieldset style="border:0;padding:0;margin:0">
+                    <legend>Have an older export or a posts file? Check the extras you found.</legend>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px 24px;margin:6px 0">
+                        <label><input type="checkbox" name="titles"> Position</label>
+                        <label><input type="checkbox" name="company"> Company</label>
+                        <label><input type="checkbox" name="posts"> Post dates in Shares.csv</label>
+                    </div>
+                </fieldset>
+                <ul id="export-options" aria-live="polite" style="margin-left:20px"></ul>
+                <small>No upload required. A spike after posting doesn’t tell you what caused it.</small>
+            </form>
+            <p style="margin-top:14px"><strong>Pick three people from that month.</strong> How did you meet? What’s changed? What could you offer today? <a style="color:var(--accent-primary)" href="reconnect.txt" download>Download the three-person worksheet (.txt)</a> and fill it in privately.</p>
+        </section>
+        <script defer src="export-check.js"></script>
 
         <!-- Hook -->
         <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 40px; line-height: 1.6;">LinkedIn knows everything about your professional life, but their interface only shows you a fraction of it. The data was always there. I just couldn't see it. So I downloaded all 50 files and made AI read them.</p>
@@ -887,35 +902,35 @@
         <!-- New Nov 2026: animated network views -->
         <div class="viz-section" id="network-forming">
             <h2>New: Watch Your Network Form</h2>
-            <p class="description">Every dot is one connection. It appears on the day you connected and settles into a group based on that person's current job title. No names, only dots and counts.</p>
-            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Shown with made-up sample data. Needs job titles and companies, which leave the export in December 2026.</p>
+            <p class="description">Every dot is one connection. It appears on the day you connected and settles into a group based on that person's job title at export. No names, only dots and counts.</p>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Illustrative data. Requires an older export. Titles reflect the export date, even for connections made years earlier.</p>
             <canvas id="vizForming" class="nv-canvas"></canvas>
             <div style="text-align: right; margin-top: 10px;"><button class="nv-replay" data-target="forming">Replay</button></div>
             <div class="prompt-box">
                 <div class="prompt-label">Prompt to try</div>
-                <div class="prompt-text">"Analyze my Connections.csv. Sort every connection into about 8 groups based on their current job title and company, plus an 'everyone else' group. Then build an animated visualization where each connection is a dot that appears on the date we connected and settles into its group's cluster, with a running date and count. Don't show any names."</div>
-                <div class="csv-note">Uses: Connections.csv</div>
+                <div class="prompt-text">"Analyze my Connections.csv. Sort every connection into about 8 groups based on their job title at export and company, plus an 'everyone else' group. Then build an animated visualization where each connection is a dot that appears on the date we connected and settles into its group's cluster, with a running date and count. Don't show any names."</div>
+                <div class="csv-note">Requires an older Connections.csv with Position and Company</div>
             </div>
         </div>
 
         <div class="viz-section" id="network-shift">
             <h2>New: How Your Network Shifts Over Time</h2>
             <p class="description">Of the people you connected with in each period, what share falls into each group? The chart calls out the group that grew the most and the one that shrank the most.</p>
-            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Shown with made-up sample data. Titles are as of the day you export, so this shows where each period's connections work now. Needs job titles, which leave the export in December 2026.</p>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Illustrative data. Requires an older export. Titles reflect the export date, even for connections made years earlier.</p>
             <canvas id="vizShift" class="nv-canvas"></canvas>
             <div style="text-align: right; margin-top: 10px;"><button class="nv-replay" data-target="shift">Replay</button></div>
             <div class="prompt-box">
                 <div class="prompt-label">Prompt to try</div>
-                <div class="prompt-text">"Analyze my Connections.csv. Group my connections by their current job title into about 8 categories. For each quarter, calculate what share of the people I connected with fell into each category, and chart it as an animated 100% stacked area over time. Tell me which group grew the most and which shrank the most. Titles are as of today, not when we connected, so say that on the chart."</div>
-                <div class="csv-note">Uses: Connections.csv</div>
+                <div class="prompt-text">"Analyze my Connections.csv. Group my connections by their job title at export into about 8 categories. For each quarter, calculate what share of the people I connected with fell into each category, and chart it as an animated 100% stacked area over time. Tell me which group grew the most and which shrank the most. Titles are as of today, not when we connected, so say that on the chart."</div>
+                <div class="csv-note">Requires an older Connections.csv with Position</div>
             </div>
         </div>
 
         <!-- 1. Network Universe Force Graph -->
         <div class="viz-section" id="network-universe">
             <h2>1. Your Network as a Universe</h2>
-            <p class="description">Every node = a cluster based on current employer or industry. Size = number of connections. Drag to explore.</p>
-            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Note: LinkedIn only exports current employer — not full work history or education. So this is a snapshot, not the complete picture.</p>
+            <p class="description">Every node = a cluster based on the employer recorded at export. Size = number of connections. Drag to explore.</p>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: -20px; margin-bottom: 20px; font-style: italic;">Requires an older file with a Company column. This is a snapshot of employers on the export date.</p>
 
             <div id="networkGraph" style="width: 100%; height: 600px; background: var(--bg-tertiary); border-radius: 6px; overflow: hidden;"></div>
 
@@ -931,8 +946,8 @@
 
             <div class="prompt-box">
                 <div class="prompt-label">Prompt to try</div>
-                <div class="prompt-text">"Analyze my Connections.csv file. Group my connections by their current company or industry. Show me the top 10 clusters by size and create a force-directed network visualization."</div>
-                <div class="csv-note">Uses: Connections.csv</div>
+                <div class="prompt-text">"Analyze my Connections.csv file. Group my connections by their employer at the time of export. Show me the top 10 clusters by size and create a force-directed network visualization."</div>
+                <div class="csv-note">Requires an older Connections.csv with Company</div>
             </div>
         </div>
 
@@ -1736,8 +1751,8 @@
 
             <div class="prompt-box" style="margin-top: 24px;">
                 <div class="prompt-label">Try this yourself</div>
-                <div class="prompt-text">"I'm going to paste a job description and my experience from careerspan. Show me where I'm strong, where the gaps are, and which of my LinkedIn connections could help me close those gaps."</div>
-                <div class="csv-note">Uses: careerspan export + LinkedIn Connections.csv</div>
+                <div class="prompt-text">"I'm going to paste a job description and my experience from careerspan. Show me where I'm strong, where the gaps are, and what experience to look for in a mentor. I’ll choose whom to ask from my own network."</div>
+                <div class="csv-note">Uses a redacted experience summary and a job description</div>
             </div>
         </div>
 
